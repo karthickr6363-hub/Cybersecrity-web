@@ -1,7 +1,57 @@
 // Main JavaScript for Cybersecurity Company Website
 
+// Theme Toggle Functionality
+function initThemeToggle() {
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+    const body = document.body;
+    const html = document.documentElement;
+    
+    // Check for saved theme preference or default to dark mode
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    
+    // Apply saved theme
+    if (savedTheme === 'light') {
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        html.classList.add('light-mode');
+    } else {
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        html.classList.remove('light-mode');
+    }
+    
+    function toggleTheme() {
+        const isLightMode = body.classList.contains('light-mode');
+        
+        if (isLightMode) {
+            // Switch to dark mode
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            html.classList.remove('light-mode');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            // Switch to light mode
+            body.classList.remove('dark-mode');
+            body.classList.add('light-mode');
+            html.classList.add('light-mode');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+    }
+    
+    if (themeToggleMobile) {
+        themeToggleMobile.addEventListener('click', toggleTheme);
+    }
+}
+
 // Mobile Menu Toggle
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize theme toggle
+    initThemeToggle();
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     
