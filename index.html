@@ -108,7 +108,12 @@
 
     <!-- Hero Section with Glassmorphism -->
     <section class="hero-glass relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div class="absolute inset-0 bg-gradient-to-br from-[#0F0F0F] via-[#1A1A1A] to-[#0F0F0F]"></div>
+        <div class="absolute inset-0">
+            <!-- 4K Background Image -->
+            <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('images/hero-bg-4k.jpg');"></div>
+            <!-- Overlay for better text readability -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#0F0F0F] via-[#1A1A1A] to-[#0F0F0F] opacity-80"></div>
+        </div>
         <div class="absolute inset-0">
             <div class="absolute top-20 left-10 w-72 h-72 bg-[#00E5FF] opacity-10 rounded-full blur-3xl animate-pulse"></div>
             <div class="absolute bottom-20 right-10 w-96 h-96 bg-[#FF00D4] opacity-10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
@@ -116,8 +121,8 @@
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
                 <div class="glass-card p-8 md:p-12 rounded-3xl backdrop-blur-xl">
-                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                        <span class="bg-gradient-to-r from-[#00E5FF] via-white to-[#FF00D4] bg-clip-text text-transparent">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-shadow-lg">
+                        <span class="bg-gradient-to-r from-[#FFFFFF] via-[#00E5FF] to-[#FFFFFF] bg-clip-text text-transparent drop-shadow-2xl">
                             Protect Your Digital Future
                         </span>
                     </h1>
